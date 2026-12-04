@@ -163,7 +163,7 @@ class WakeWordEngine(private val context: Context) {
         for (f in frames) {
             for (i in 0 until NUM_BANDS) mean[i] += f[i]
         }
-        for (i in 0 until NUM_BANDS) mean[i] /= frames.size
+        for (i in 0 until NUM_BANDS) mean[i] = mean[i] / frames.size.toDouble()
 
         val std = DoubleArray(NUM_BANDS)
         for (f in frames) {
